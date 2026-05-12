@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Моей Нике | Виртуальная открытка</title>
+К Δ Д Є Т, [12.05.2026 13:46]
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        min-height: 100vh;
+        font-family: 'Segoe UI', 'Poppins', 'Quicksand', system-ui, -apple-system, 'Pacifico', cursive, sans-serif;
+        /* Тёмный спокойный фон (глубокий бордово-чёрный) */
+        background: linear-gradient(270deg, #140a10, #1f111a, #180c14, #1e0d17, #140a10);
+        background-size: 600% 600%;
+        animation: loveMove 18s ease infinite;
+        overflow: hidden;
+        position: relative;
+    }
+
+    @keyframes loveMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .slider-container {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        overflow-x: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .slide {
+        flex: 0 0 100%;
+        width: 100%;
+        height: 100vh;
+        scroll-snap-align: start;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    /* Более тёмная карточка с чёткими краями */
+    .glass-card {
+  overflow: visible; /* важно, чтобы фото вылезали за пределы */
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(16px);
+        border-radius: 70px 40px 70px 40px;
+        padding: 2rem 2rem 2.8rem;
+        max-width: 700px;
+        width: 100%;
+        box-shadow: 0 30px 45px rgba(0, 0, 0, 0.8), 0 0 0 3px rgba(255, 120, 150, 0.7), 0 0 0 12px rgba(0, 0, 0, 0.5);
+        text-align: center;
+        border: 2px solid rgba(255, 100, 140, 0.85);
+        position: relative;
+        transition: transform 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: scale(1.02);
+    }
+
+    .main-title {
+        font-size: 4rem;
+        font-weight: 900;
+        background: linear-gradient(135deg, #ff99cc, #ff3366, #ff0040);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+        margin: 0.5rem 0 1rem;
+        letter-spacing: 4px;
+    }
+
+    .love-title {
+        font-size: 2.2rem;
+        font-weight: bold;
+        background: linear-gradient(135deg, #ff99cc, #ff3366);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        margin-bottom: 1rem;
+    }
+
+    .sub {
+        color: #ffb6c1;
+        font-size: 1rem;
+        letter-spacing: 2px;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px dashed #ff6699;
+        display: inline-block;
+        padding-bottom: 5px;
+    }
+
+    .love-text {
+        color: #ffcdd9;
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin: 25px 0;
+        padding: 0 15px;
+        text-shadow: 1px 1px 0 #4a0000;
+    }
+
+    .love-quote {
+        font-size: 1.1rem;
+        color: #ff99bb;
+        font-style: italic;
+        margin-top: 20px;
+        border-left: 3px solid #ff3366;
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .sub-heart {
+        font-size: 2rem;
+        margin: 10px 0;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.7; }
+        100% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 6px #ff3366;}
+    }
+
+    .glass-card::before {
+        content: "❤️";
+        font-size: 40px;
+        position: absolute;
+        opacity: 0.2;
+        left: -20px;
+        top: -20px;
+        transform: rotate(-15deg);
+        pointer-events: none;
+    }
+
+    .glass-card::after {
+        content: "❤️‍🔥";
+        font-size: 55px;
+        position: absolute;
+        opacity: 0.25;
+        bottom: -25px;
+        right: -25px;
+        transform: rotate(10deg);
+        pointer-events: none;
+    }
+
+    .dots {
+        position: fixed;
+        bottom: 30px;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        z-index: 100;
+    }
+
+.dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid #ff88aa;
+    }
+
+    .dot.active {
+        background: #ff6680;
+        width: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 12px #ff3366;
+    }
+
+    .nav-arrow {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 50px;
+        height: 50px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(8px);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        font-size: 2rem;
+        color: #ffbbcc;
+        border: 1.5px solid #ff6699;
+        transition: 0.3s;
+        user-select: none;
+    }
+
+    .nav-arrow:hover {
+        background: #ff3366;
+        color: black;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .nav-left {
+        left: 20px;
+    }
+
+    .nav-right {
+        right: 20px;
+    }
+
+    @media (max-width: 550px) {
+        .main-title {
+            font-size: 2.5rem;
+        }
+        .love-title {
+            font-size: 1.6rem;
+        }
+        .love-text {
+            font-size: 1rem;
+        }
+        .nav-arrow {
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+        }
+        .glass-card {
+            padding: 1.5rem;
+        }
+    }
+/* Стили для "прилипших" фото — теперь они НЕ перекрывают текст */
+.sticker-photo {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 0 3px #ff6699, 0 0 0 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.sticker-photo:hover {
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 20; /* при наведении поднимаем выше, но временно */
+}
+
+/* Фото только по углам карточки */
+.photo-1 {
+    top: -15px;
+    left: -15px;
+    transform: rotate(-12deg);
+}
+
+.photo-2 {
+    bottom: -15px;
+    right: -15px;
+    transform: rotate(8deg);
+}
+
+.photo-3 {
+    top: -15px;
+    left: -15px;
+    transform: rotate(-12deg);
+
+}
+
+.photo-4 {
+   bottom: -15px;
+    right: -15px;
+    transform: rotate(8deg);
+
+}
+
+/* Остальные фото убираем (или поставьте в другие углы, но не более 4 на карточку) */
+.photo-5, .photo-6 {
+    display: none;
+}
+
+/* ВСЕ текстовые блоки — выше фото */
+.main-title, .love-title, .sub, .love-text, .love-quote, .sub-heart {
+    position: relative;
+    z-index: 10;
+}
+
+/* Дополнительно: увеличиваем отступы внутри карточки */
+.glass-card {
+    padding: 2rem 2rem 2.8rem;
+    overflow: visible;
+}
+
+/* Адаптация для телефонов */
+@media (max-width: 550px) {
+    .sticker-photo {
+        width: 55px;
+        height: 55px;
+        border-radius: 12px;
+    }
+    .photo-1 { top: -10px; left: -10px; }
+    .photo-2 { bottom: -10px; right: -10px; }
+    .photo-3 { top: -10px; right: -10px; }
+    .photo-4 { bottom: -10px; left: -10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="slider-container" id="slider">
+    <!-- НОВЫЙ СЛАЙД 1: тебе тут виртуальная открытка) -->
+    <div class="slide">
+        <div class="glass-card">
+<img class="sticker-photo photo-1" src="images/photo1.JPG" alt="Наше фото">
+<img class="sticker-photo photo-2" src="images/photo2.jpg" alt="Наше фото">
+            <div class="main-title">✨ тебе тут ✨<br>виртуальная открытка)</div>
+        </div>
+    </div>
+    <!-- СЛАЙД 2: Моей Нике (бывший первый) -->
+    <div class="slide">
+        <div class="glass-card">
+<img class="sticker-photo photo-3" src="images/photo3.jpg" alt="Наше фото">
+<img class="sticker-photo photo-4" src="images/photo4.jpg" alt="Наше фото">
+            <div class="main-title">Моей Нике</div>
+            <div class="sub">самому дорогому человеку</div>
+            <div class="love-text">
+                Ты — мой самый родной и близкий человек.<br>
+                Каждый день с тобой — стабильность, счастье, спокойствие.
+            </div>
+            <div class="love-quote">
+                «Ты делаешь мой мир ярче»
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 3: Пустой (бывший второй) -->
+
+<div class="slide">
+        <div class="glass-card">
+<img class="sticker-photo photo-1" src="images/photo5.jpg" alt="Наше фото">
+<img class="sticker-photo photo-2" src="images/photo6.jpg" alt="Наше фото">
+            <div class="love-title"> Наша история </div>
+            <div class="sub">страница, которую мы пишем вместе</div>
+            <div class="love-text">
+                Наши отношения это наше дело, и никакая судьба не властна над ними.<br>
+               А ещё у тебя очень красивые глаза.)<br>
+                Я люблю тебя.
+            </div>
+            <div class="love-quote">
+                 Просто быть рядом — уже счастье 
+            </div>
+        </div>
+    </div>
+
+    <!-- СЛАЙД 4: Пустой (бывший третий) -->
+    <div class="slide">
+        <div class="glass-card">
+<img class="sticker-photo photo-1" src="images/photo7.jpg" alt="Наше фото">
+            <div class="love-title">🖤 Ты и я 🖤</div>
+            <div class="sub">навсегда</div>
+            <div class="love-text">
+                Спасибо, что ты есть.<br>
+                Я помню все счасливые и грустные моменты с тобой, они очень важны для меня.<br>
+                Ты — моя самая лучшая.
+            </div>
+            <div class="love-quote">
+                ❤️‍🔥 Люблю тебя больше жизни ❤️‍🔥
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="dots" id="dots"></div>
+<div class="nav-arrow nav-left" id="prevBtn">◀</div>
+<div class="nav-arrow nav-right" id="nextBtn">▶</div>
+
+<script>
+    const slider = document.getElementById('slider');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let currentIndex = 0;
+    const totalSlides = slides.length;
+
+    function createDots() {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentIndex) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                goToSlide(i);
+            });
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalSlides) index = totalSlides - 1;
+        currentIndex = index;
+        slider.scrollTo({
+            left: slider.clientWidth * currentIndex,
+            behavior: 'smooth'
+        });
+        updateDots();
+    }
+
+    function updateDots() {
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((dot, idx) => {
+            if (idx === currentIndex) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+        });
+    }
+
+    function nextSlide() {
+        if (currentIndex < totalSlides - 1) {
+            goToSlide(currentIndex + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            goToSlide(currentIndex - 1);
+        }
+    }
+
+    function handleScroll() {
+        const scrollPosition = slider.scrollLeft;
+        const slideWidth = slider.clientWidth;
+        const newIndex = Math.round(scrollPosition / slideWidth);
+        if (newIndex !== currentIndex && newIndex >= 0 && newIndex < totalSlides) {
+            currentIndex = newIndex;
+            updateDots();
+        }
+    }
+
+    createDots();
+    
+    slider.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', () => {
+        slider.scrollTo({
+            left: slider.clientWidth * currentIndex,
+            behavior: 'auto'
+        });
+    });
+    
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    
+    setTimeout(() => {
+        goToSlide(0);
+    }, 100);
+</script>
+</body>
+</html>
